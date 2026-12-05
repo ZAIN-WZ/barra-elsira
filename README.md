@@ -2,6 +2,9 @@
 
 # 🎭 برا السيرة
 
+**🌐 صفحة التحميل:** [**افتح الصفحة**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/index.xhtml)
+**📥 تحميل APK مباشرة:** [**اضغط هنا**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/dist/barra-elsira.apk)
+
 **سيرة واحدة… وواحد منكم براها.**
 
 لعبة تخمين جماعية للأندرويد: بسيطة، مجانية، تعمل بالكامل دون إنترنت،
@@ -16,10 +19,10 @@
 ---
 
 <p align="center">
-  <img src="docs/screenshots/01-home.png" width="250" alt="الشاشة الرئيسية" />
+  <img src="https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/screenshots/01-home.png" width="250" alt="الشاشة الرئيسية" />
   &nbsp;&nbsp;
-  <img src="docs/screenshots/02-setup.png" width="250" alt="إعداد اللعبة" />
-  <img src="docs/screenshots/03-modes.png" width="250" alt="الأوضاع والأحكام" />
+  <img src="https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/screenshots/02-setup.png" width="250" alt="إعداد اللعبة" />
+  <img src="https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/screenshots/03-modes.png" width="250" alt="الأوضاع والأحكام" />
 </p>
 
 ## 💡 الفكرة
