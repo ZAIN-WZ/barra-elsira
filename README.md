@@ -16,10 +16,10 @@
 ---
 
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/screenshots/01-home.png" width="250" alt="الشاشة الرئيسية" />
+  <img src="docs/screenshots/01-home.png" width="250" alt="الشاشة الرئيسية" />
   &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/screenshots/02-setup.png" width="250" alt="إعداد اللعبة" />
-  <img src="https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/screenshots/03-modes.png" width="250" alt="الأوضاع والأحكام" />
+  <img src="docs/screenshots/02-setup.png" width="250" alt="إعداد اللعبة" />
+  <img src="docs/screenshots/03-modes.png" width="250" alt="الأوضاع والأحكام" />
 </p>
 
 ## 💡 الفكرة
@@ -144,9 +144,9 @@
 ## 📥 التحميل
 
 ### الطريقة الأسهل
-[**افتح صفحة التحميل**](https://zain-wz.github.io/barra-elsira/) — صفحة خفيفة فيها زر تحميل مباشر وروابط بديلة.
+[**افتح صفحة التحميل**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/index.xhtml) — صفحة واحدة مستقلة، الصور مدمجة داخلها، وزر التحميل مباشر.
 
-إذا لم تفتح صفحة GitHub Pages عندك، جرّب [نسخة raw.githack](https://raw.githack.com/ZAIN-WZ/barra-elsira/main/docs/index.html).
+إذا لم تفتح صفحة jsDelivr عندك، جرّب [نسخة GitHub Pages](https://zain-wz.github.io/barra-elsira/).
 
 ### تحميل APK مباشرة
 
@@ -156,7 +156,6 @@
 | [jsDelivr](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/dist/barra-elsira.apk) | CDN عالمي — يعمل عادةً في سوريا بدون VPN |
 | [Fastly jsDelivr](https://fastly.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/dist/barra-elsira.apk) | مرآة بديلة |
 | [Gcore jsDelivr](https://gcore.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/dist/barra-elsira.apk) | مرآة بديلة |
-| [Statically](https://cdn.statically.io/gh/ZAIN-WZ/barra-elsira/main/dist/barra-elsira.apk) | مرآة بديلة أخرى |
 
 > **لماذا عدة روابط؟** بعض مزوّدي الاستضافة قد يكونون محجوبين أو بطيئين في بعض
 > البلدان. الروابط أعلاه تُخدّم نفس الملف من شبكات CDN مختلفة، فإذا لم يعمل رابط
