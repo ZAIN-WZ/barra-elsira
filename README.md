@@ -3,7 +3,7 @@
 # 🎭 برا السيرة
 
 **🌐 صفحة التحميل:** [**افتح الصفحة**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/index.xhtml)
-**📥 تحميل APK مباشرة:** [**اضغط هنا**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/dist/barra-elsira.apk)
+**📥 تحميل APK مباشرة:** [**اضغط هنا**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.1/dist/barra-elsira.apk)
 
 > 🆕 **1.0.1:** إصلاح «الاستبدال الكامل» عند استيراد النسخة الاحتياطية، وتحديث الأرقام فوراً بعد الاستيراد.
 
@@ -158,9 +158,9 @@
 | الرابط | ملاحظات |
 |---|---|
 | [GitHub Releases](https://github.com/ZAIN-WZ/barra-elsira/releases/latest/download/barra-elsira.apk) | الرابط الرسمي |
-| [jsDelivr](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/dist/barra-elsira.apk) | CDN عالمي — يعمل عادةً في سوريا بدون VPN |
-| [Fastly jsDelivr](https://fastly.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/dist/barra-elsira.apk) | مرآة بديلة |
-| [Gcore jsDelivr](https://gcore.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/dist/barra-elsira.apk) | مرآة بديلة |
+| [jsDelivr](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.1/dist/barra-elsira.apk) | CDN عالمي — يعمل عادةً في سوريا بدون VPN |
+| [Fastly jsDelivr](https://fastly.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.1/dist/barra-elsira.apk) | مرآة بديلة |
+| [Gcore jsDelivr](https://gcore.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.1/dist/barra-elsira.apk) | مرآة بديلة |
 
 > **لماذا عدة روابط؟** بعض مزوّدي الاستضافة قد يكونون محجوبين أو بطيئين في بعض
 > البلدان. الروابط أعلاه تُخدّم نفس الملف من شبكات CDN مختلفة، فإذا لم يعمل رابط
