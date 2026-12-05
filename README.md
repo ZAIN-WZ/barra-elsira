@@ -2,7 +2,7 @@
 
 # 🎭 برا السيرة
 
-**🌐 صفحة التحميل:** [**افتح الصفحة**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/index.xhtml)
+**🌐 صفحة التحميل:** [**افتح الصفحة**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/download.xhtml)
 **📥 تحميل APK مباشرة:** [**اضغط هنا**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.1/dist/barra-elsira.apk)
 
 > 🆕 **1.0.1:** إصلاح «الاستبدال الكامل» عند استيراد النسخة الاحتياطية، وتحديث الأرقام فوراً بعد الاستيراد.
@@ -149,7 +149,7 @@
 ## 📥 التحميل
 
 ### الطريقة الأسهل
-[**افتح صفحة التحميل**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/index.xhtml) — صفحة واحدة مستقلة، الصور مدمجة داخلها، وزر التحميل مباشر.
+[**افتح صفحة التحميل**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/download.xhtml) — صفحة واحدة مستقلة، الصور مدمجة داخلها، وزر التحميل مباشر.
 
 إذا لم تفتح صفحة jsDelivr عندك، جرّب [نسخة GitHub Pages](https://zain-wz.github.io/barra-elsira/).
 
