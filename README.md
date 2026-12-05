@@ -9,17 +9,17 @@
 
 > صُنعت بالذكاء الاصطناعي من أول سطر كود لآخر جملة — وبدون أي ميزانية.
 
-[⬇️ التحميل](#-التحميل) · [🎮 طريقة اللعب](#-طريقة-اللعب) · [🧠 السير والأحكام بالذكاء الاصطناعي](#-السير-والأحكام-بالذكاء-الاصطناعي) · [🛠️ البناء من المصدر](#️-البناء-من-المصدر)
+[⬇️ التحميل](#-التحميل) · [🎮 طريقة اللعب](#-طريقة-اللعب) · [🧠 السير والأحكام بالذكاء الاصطناعي](#-السير-والأحكام-بالذكاء-الاصطناعي)
 
 </div>
 
 ---
 
 <p align="center">
-  <img src="docs/screenshots/01-home.png" width="250" alt="الشاشة الرئيسية" />
+  <img src="https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/screenshots/01-home.png" width="250" alt="الشاشة الرئيسية" />
   &nbsp;&nbsp;
-  <img src="docs/screenshots/02-setup.png" width="250" alt="إعداد اللعبة" />
-  <img src="docs/screenshots/03-modes.png" width="250" alt="الأوضاع والأحكام" />
+  <img src="https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/screenshots/02-setup.png" width="250" alt="إعداد اللعبة" />
+  <img src="https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/screenshots/03-modes.png" width="250" alt="الأوضاع والأحكام" />
 </p>
 
 ## 💡 الفكرة
@@ -144,7 +144,7 @@
 ## 📥 التحميل
 
 ### الطريقة الأسهل
-[**افتح صفحة التحميل**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/index.html) — صفحة خفيفة فيها زر تحميل مباشر وروابط بديلة.
+[**افتح صفحة التحميل**](https://raw.githack.com/ZAIN-WZ/barra-elsira/main/docs/index.html) — صفحة خفيفة فيها زر تحميل مباشر وروابط بديلة.
 
 ### تحميل APK مباشرة
 
@@ -179,51 +179,6 @@ SHA-256: 301687711e5991c162a27c323edaae374bc5c0a76b4dfa35cc712968bc10e861
 - لا يوجد اتصال بالإنترنت أصلاً (لا صلاحية `INTERNET` في التطبيق).
 - لا إعلانات، ولا تتبّع، ولا تحليلات، ولا جمع بيانات.
 - كل شيء محفوظ محلياً على جهازك، وأنت من يملك نسخة احتياطية كاملة.
-
-## 🛠️ البناء من المصدر
-
-المشروع **Java خالص**، بلا Gradle ولا AndroidX ولا Compose. الواجهات مبنية برمجياً،
-والموارد XML فقط للألوان والأنماط والأصوات والأيقونة.
-
-### المتطلبات
-- JDK 17
-- Android SDK: `build-tools;35.0.0` و `platforms;android-35`
-- `aapt2` و `javac` و `d8` و `zipalign` و `apksigner`
-
-### الخطوات
-```bash
-# 1) أنشئ مفتاح توقيع خاص بك (لا ترفعه إلى Git)
-keytool -genkeypair -keystore .keystore/barra.jks -alias barra \
-  -keyalg RSA -keysize 2048 -validity 10000
-
-# 2) اضبط المسارات وكلمات المرور
-export ANDROID_SDK=/path/to/android-sdk
-export BARRA_KS_PASS='your-keystore-password'
-export BARRA_KEY_PASS='your-key-password'
-
-# 3) ابنِ
-./build.sh
-# الناتج: dist/barra-elsira.apk
-```
-
-> ملف `build.sh` في المستودع لا يحتوي أي كلمات مرور. المفتاح و`build/` و`gen/`
-> مستثناة من Git عبر `.gitignore`.
-
-## 🗂️ بنية المشروع
-
-```
-barra-elsira/
-├── AndroidManifest.xml
-├── build.sh                  # بناء مباشر بـ aapt2/javac/d8
-├── assets/                   # بذور السير والأحكام (JSON)
-├── res/                      # الألوان، الأنماط، الأيقونة، الأصوات OGG
-├── src/com/sira/menbarra/    # كود Java
-│   ├── data/                 # قاعدة البيانات، النماذج، البرومبتات
-│   ├── ui/                   # BaseActivity والعناصر المشتركة
-│   └── util/                 # الصوت، التفضيلات، الأدوات
-├── docs/                     # صفحة التحميل + لقطات الشاشة
-└── dist/barra-elsira.apk     # نسخة موقّعة جاهزة للتوزيع
-```
 
 ## 📄 الترخيص
 
