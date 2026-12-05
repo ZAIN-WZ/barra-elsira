@@ -14,6 +14,9 @@ import com.sira.menbarra.util.Ui;
 public class MainActivity extends BaseActivity {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+    }
+
+    private void render() {
         LinearLayout s = screen(true);
 
         LinearLayout brand = row();
@@ -120,9 +123,8 @@ public class MainActivity extends BaseActivity {
 
     @Override protected void onResume() {
         super.onResume();
-        // refresh stats by rebuilding screen
-        if (getWindow().getDecorView() != null) {
-            // lightweight refresh: recreate once after first resume from splash
-        }
+        // Rebuild on every resume so stats reflect imports, restores and edits
+        // made in other screens.
+        render();
     }
 }

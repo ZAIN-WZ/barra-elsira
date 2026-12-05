@@ -28,16 +28,23 @@ public class SeedData {
     public static void seedIfNeeded(Context ctx) {
         Db db = Db.get(ctx);
         int current = version(db);
-        boolean fresh = db.categories().isEmpty();
-        if (fresh) {
-            seedSiras(ctx, db);
+        if (current <= 0) {
+            // Fresh install (or a database written before the marker existed).
+            // Only seed when there is truly nothing, so restoring an empty
+            // backup never brings the built-in content back.
+            if (db.categories().isEmpty() && db.hokm(null).isEmpty()) {
+                seedSiras(ctx, db);
+                seedHokm(ctx, db);
+            }
             db.setSetting("seed_version", String.valueOf(SEED_VERSION));
-        } else if (current < SEED_VERSION) {
+            return;
+        }
+        if (current < SEED_VERSION) {
             migrateBuiltIn(db);
             seedSiras(ctx, db);
+            if (db.hokm(null).isEmpty()) seedHokm(ctx, db);
             db.setSetting("seed_version", String.valueOf(SEED_VERSION));
         }
-        if (db.hokm(null).isEmpty()) seedHokm(ctx, db);
     }
 
     private static int version(Db db) {

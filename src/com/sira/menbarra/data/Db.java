@@ -307,11 +307,26 @@ public class Db extends SQLiteOpenHelper {
 
     public void clearAll() {
         SQLiteDatabase d = getWritableDatabase();
+        // Keep the seed marker so a full restore is not followed by re-seeding
+        // the built-in content (which looked like a merge to the user).
+        String seedVersion = getSetting("seed_version", "");
         d.delete("siras", null, null);
         d.delete("categories", null, null);
         d.delete("players", null, null);
         d.delete("hokm", null, null);
         d.delete("rounds", null, null);
         d.delete("settings", null, null);
+        if (!seedVersion.isEmpty()) setSetting("seed_version", seedVersion);
+    }
+
+    /** Deletes every row but keeps the seed marker, used by full replace restore. */
+    public void clearContentKeepSeed(String seedVersion) {
+        SQLiteDatabase d = getWritableDatabase();
+        d.delete("siras", null, null);
+        d.delete("categories", null, null);
+        d.delete("players", null, null);
+        d.delete("hokm", null, null);
+        d.delete("rounds", null, null);
+        setSetting("seed_version", seedVersion);
     }
 }

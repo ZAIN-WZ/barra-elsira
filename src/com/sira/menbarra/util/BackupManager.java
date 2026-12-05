@@ -7,6 +7,7 @@ import com.sira.menbarra.data.Db;
 import com.sira.menbarra.data.Hokm;
 import com.sira.menbarra.data.Player;
 import com.sira.menbarra.data.RoundRecord;
+import com.sira.menbarra.data.SeedData;
 import com.sira.menbarra.data.Sira;
 
 import org.json.JSONArray;
@@ -102,62 +103,92 @@ public class BackupManager {
         }
         if (json == null) throw new Exception("لم يتم العثور على data.json");
         JSONObject root = new JSONObject(json);
-        if (replace) db.clearAll();
 
         int nSiras = 0, nPlayers = 0, nHokm = 0, nRounds = 0;
-        JSONArray cats = root.optJSONArray("categories");
-        if (cats != null) for (int i = 0; i < cats.length(); i++) db.upsertCategory(Category.fromJson(cats.getJSONObject(i)));
+        android.database.sqlite.SQLiteDatabase tx = db.getWritableDatabase();
+        String seedVersion = db.getSetting("seed_version", String.valueOf(SeedData.SEED_VERSION));
+        boolean ownTx = !tx.inTransaction();
+        if (ownTx) tx.beginTransaction();
+        try {
+            // Full replace must wipe everything first, then import only the
+            // backup. The seed marker is kept so the built-in content is not
+            // re-added later (that was the "merge" the user saw).
+            if (replace) db.clearContentKeepSeed(seedVersion);
 
-        List<Sira> existing = db.allSiras();
-        JSONArray siras = root.optJSONArray("siras");
-        if (siras != null) for (int i = 0; i < siras.length(); i++) {
-            JSONObject o = siras.getJSONObject(i);
-            String title = o.optString("title");
-            String category = o.optString("category");
-            if (!replace && containsSira(existing, title, category)) continue;
-            Sira s = Sira.fromJson(o);
-            s.id = 0;
-            String image = o.optString("image");
-            if (image.startsWith("images/") && images.containsKey(image)) {
-                s.image = saveImage(c, images.get(image));
-            } else if (!image.startsWith("images/")) {
-                s.image = image;
-            } else s.image = "";
-            db.addSira(s);
-            existing.add(s);
-            nSiras++;
-        }
+            JSONArray cats = root.optJSONArray("categories");
+            if (cats != null) for (int i = 0; i < cats.length(); i++) db.upsertCategory(Category.fromJson(cats.getJSONObject(i)));
 
-        JSONArray players = root.optJSONArray("players");
-        if (players != null) for (int i = 0; i < players.length(); i++) {
-            Player p = Player.fromJson(players.getJSONObject(i));
-            if (!replace && db.playerByName(p.name) != null) continue;
-            long id = db.addPlayer(p.name);
-            Player saved = db.player((int) id);
-            if (saved != null) { saved.points = p.points; saved.collectables = p.collectables; db.savePlayer(saved); }
-            nPlayers++;
-        }
-
-        JSONArray hokm = root.optJSONArray("hokm");
-        if (hokm != null) {
-            List<Hokm> existingH = db.hokm(null);
-            for (int i = 0; i < hokm.length(); i++) {
-                Hokm h = Hokm.fromJson(hokm.getJSONObject(i));
-                if (!replace && containsHokm(existingH, h.text)) continue;
-                db.addHokm(h);
-                existingH.add(h);
-                nHokm++;
+            List<Sira> existing = db.allSiras();
+            JSONArray siras = root.optJSONArray("siras");
+            if (siras != null) for (int i = 0; i < siras.length(); i++) {
+                JSONObject o = siras.getJSONObject(i);
+                String title = o.optString("title");
+                String category = o.optString("category");
+                if (!replace && containsSira(existing, title, category)) continue;
+                Sira s = Sira.fromJson(o);
+                s.id = 0;
+                String image = o.optString("image");
+                if (image.startsWith("images/") && images.containsKey(image)) {
+                    s.image = saveImage(c, images.get(image));
+                } else if (!image.startsWith("images/")) {
+                    s.image = image;
+                } else s.image = "";
+                db.addSira(s);
+                existing.add(s);
+                nSiras++;
             }
+
+            JSONArray players = root.optJSONArray("players");
+            if (players != null) for (int i = 0; i < players.length(); i++) {
+                Player p = Player.fromJson(players.getJSONObject(i));
+                if (!replace && db.playerByName(p.name) != null) continue;
+                long id = db.addPlayer(p.name);
+                Player saved = db.player((int) id);
+                if (saved != null) { saved.points = p.points; saved.collectables = p.collectables; db.savePlayer(saved); }
+                nPlayers++;
+            }
+
+            JSONArray hokm = root.optJSONArray("hokm");
+            if (hokm != null) {
+                List<Hokm> existingH = db.hokm(null);
+                for (int i = 0; i < hokm.length(); i++) {
+                    Hokm h = Hokm.fromJson(hokm.getJSONObject(i));
+                    if (!replace && containsHokm(existingH, h.text)) continue;
+                    db.addHokm(h);
+                    existingH.add(h);
+                    nHokm++;
+                }
+            }
+
+            JSONArray rounds = root.optJSONArray("rounds");
+            if (rounds != null) for (int i = 0; i < rounds.length(); i++) {
+                RoundRecord r = RoundRecord.fromJson(rounds.getJSONObject(i));
+                r.id = 0;
+                db.addRound(r);
+                nRounds++;
+            }
+
+            if (ownTx) tx.setTransactionSuccessful();
+        } finally {
+            if (ownTx) tx.endTransaction();
         }
 
-        JSONArray rounds = root.optJSONArray("rounds");
-        if (rounds != null) for (int i = 0; i < rounds.length(); i++) {
-            RoundRecord r = RoundRecord.fromJson(rounds.getJSONObject(i));
-            r.id = 0;
-            db.addRound(r);
-            nRounds++;
-        }
+        if (replace) cleanupImages(c, db);
         return new int[]{nSiras, nPlayers, nHokm, nRounds};
+    }
+
+    /** Removes image files that are no longer referenced after a full replace. */
+    private static void cleanupImages(Context c, Db db) {
+        try {
+            File dir = new File(c.getFilesDir(), "siras");
+            File[] files = dir.listFiles();
+            if (files == null) return;
+            java.util.Set<String> used = new java.util.HashSet<>();
+            for (Sira s : db.allSiras()) {
+                if (s.image != null && !s.image.isEmpty()) used.add(new File(s.image).getName());
+            }
+            for (File f : files) if (!used.contains(f.getName())) f.delete();
+        } catch (Exception ignored) {}
     }
 
     private static boolean containsSira(List<Sira> list, String title, String category) {

@@ -214,7 +214,8 @@ public class SettingsActivity extends BaseActivity {
                     pd.dismiss();
                     new AlertDialog.Builder(this)
                             .setTitle("تم الاستيراد")
-                            .setMessage("السير: " + counts[0] + "\nاللاعبون: " + counts[1] + "\nالأحكام: " + counts[2] + "\nالجولات: " + counts[3])
+                            .setMessage((replace ? "تم الاستبدال الكامل.\n\n" : "تم الدمج.\n\n")
+                                    + "السير: " + counts[0] + "\nاللاعبون: " + counts[1] + "\nالأحكام: " + counts[2] + "\nالجولات: " + counts[3])
                             .setPositiveButton("تم", null).show();
                 });
             } catch (Exception e) {
