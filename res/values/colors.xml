@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0A0E1A</color>
+    <color name="bg2">#0E1428</color>
+    <color name="bg3">#151A33</color>
+    <color name="surface">#171E36</color>
+    <color name="surface2">#202A4A</color>
+    <color name="surface3">#2A3558</color>
+    <color name="primary">#7C5CFF</color>
+    <color name="primaryDark">#5B3FE0</color>
+    <color name="primarySoft">#2A1F5A</color>
+    <color name="secondary">#22D3EE</color>
+    <color name="accent">#F6C453</color>
+    <color name="text">#F5F7FF</color>
+    <color name="muted">#9AA6C9</color>
+    <color name="success">#34D399</color>
+    <color name="danger">#FB7185</color>
+    <color name="warning">#FBBF24</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="iconBg">#151A33</color>
+</resources>

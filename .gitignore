@@ -1,0 +1,22 @@
+# Build output
+build/
+gen/
+*.class
+*.dex
+
+# Signing keys — never commit these
+.keystore/
+*.jks
+*.keystore
+
+# Local APK builds (the distributed APK lives in dist/)
+*.apk
+!dist/*.apk
+
+# IDE / OS
+.gradle/
+local.properties
+*.iml
+.idea/
+.DS_Store
+Thumbs.db

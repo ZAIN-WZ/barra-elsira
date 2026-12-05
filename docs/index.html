@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>برا السيرة — تحميل اللعبة</title>
+<meta name="description" content="لعبة تخمين جماعية للأندرويد: سيرة واحدة وواحد منكم براها. مجانية، بلا إعلانات، تعمل دون إنترنت. تحميل مباشر وروابط بديلة تعمل في سوريا بدون VPN." />
+<meta name="theme-color" content="#0A0E1A" />
+<style>
+  :root{
+    --bg:#0A0E1A; --bg2:#0E1428; --bg3:#151A33;
+    --surface:#171E36; --surface2:#202A4A;
+    --primary:#7C5CFF; --primary-dark:#5B3FE0;
+    --secondary:#22D3EE; --accent:#F6C453;
+    --text:#F5F7FF; --muted:#9AA6C9;
+    --success:#34D399; --danger:#FB7185;
+    --radius:20px;
+    --shadow:0 18px 50px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--secondary); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{width:min(1080px,92vw); margin-inline:auto}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; direction:ltr; unicode-bidi:embed}
+
+  /* Header */
+  header{
+    position:sticky; top:0; z-index:20;
+    background:rgba(10,14,26,.78); backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .nav{display:flex; align-items:center; gap:14px; padding:14px 0}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.05rem}
+  .brand .logo{
+    width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(145deg,var(--primary),var(--primary-dark));
+    box-shadow:0 8px 22px rgba(124,92,255,.35); font-size:1.2rem;
+  }
+  .nav .spacer{flex:1}
+  .nav a.ghost{
+    color:var(--muted); font-size:.9rem; padding:8px 12px; border-radius:10px;
+    border:1px solid rgba(255,255,255,.1);
+  }
+  .nav a.ghost:hover{color:var(--text); text-decoration:none; background:rgba(255,255,255,.05)}
+
+  /* Hero */
+  .hero{position:relative; overflow:hidden; padding:64px 0 44px}
+  .hero::before,.hero::after{
+    content:""; position:absolute; width:520px; height:520px; border-radius:50%;
+    filter:blur(90px); opacity:.35; pointer-events:none;
+  }
+  .hero::before{background:#7C5CFF; top:-260px; inset-inline-start:-160px}
+  .hero::after{background:#22D3EE; bottom:-320px; inset-inline-end:-180px; opacity:.18}
+  .hero .inner{position:relative; z-index:1; text-align:center}
+  .pill{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(124,92,255,.14); color:#CFC6FF;
+    border:1px solid rgba(124,92,255,.35);
+    padding:7px 14px; border-radius:999px; font-size:.85rem; margin-bottom:20px;
+  }
+  h1{font-size:clamp(2.4rem,7vw,4.4rem); line-height:1.15; margin:0 0 14px; letter-spacing:-1px}
+  .grad{background:linear-gradient(120deg,#fff 10%,#C9BFFF 45%,#7C5CFF 90%); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .lead{font-size:clamp(1rem,2.4vw,1.25rem); color:var(--muted); max-width:720px; margin:0 auto 28px}
+  .cta{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-bottom:18px}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; justify-content:center;
+    padding:14px 26px; border-radius:14px; font-weight:800; font-size:1rem;
+    border:1px solid transparent; transition:.18s transform,.18s box-shadow,.18s background;
+  }
+  .btn:hover{text-decoration:none; transform:translateY(-2px)}
+  .btn.primary{
+    background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+    color:#fff; box-shadow:0 14px 34px rgba(124,92,255,.38);
+  }
+  .btn.primary:hover{box-shadow:0 18px 44px rgba(124,92,255,.5)}
+  .btn.secondary{background:rgba(255,255,255,.05); color:var(--text); border-color:rgba(255,255,255,.14)}
+  .meta{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; color:var(--muted); font-size:.85rem}
+  .meta span{background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); padding:6px 12px; border-radius:999px}
+
+  /* Generic section */
+  section{padding:42px 0}
+  .section-head{display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:22px; flex-wrap:wrap}
+  h2{font-size:clamp(1.4rem,3.5vw,2rem); margin:0}
+  .sub{color:var(--muted); font-size:.95rem; margin:4px 0 0}
+
+  /* Notice */
+  .notice{
+    background:linear-gradient(135deg,rgba(246,196,83,.12),rgba(124,92,255,.12));
+    border:1px solid rgba(246,196,83,.28); border-radius:var(--radius);
+    padding:22px 24px; display:flex; gap:16px; align-items:flex-start;
+  }
+  .notice .icon{font-size:1.8rem; line-height:1}
+  .notice h3{margin:0 0 6px; font-size:1.05rem}
+  .notice p{margin:0; color:#D8D3F7; font-size:.95rem}
+
+  /* Screenshots */
+  .shots{display:flex; gap:18px; justify-content:center; flex-wrap:wrap}
+  .shots figure{margin:0; width:min(260px,42vw); text-align:center}
+  .shots img{
+    width:100%; border-radius:26px; border:1px solid rgba(255,255,255,.1);
+    box-shadow:var(--shadow); display:block; background:var(--bg3);
+  }
+  .shots figcaption{color:var(--muted); font-size:.82rem; margin-top:10px}
+
+  /* Cards grid */
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px}
+  .card{
+    background:linear-gradient(180deg,var(--surface),var(--bg2));
+    border:1px solid rgba(255,255,255,.08); border-radius:var(--radius);
+    padding:20px;
+  }
+  .card .emoji{font-size:1.6rem; display:block; margin-bottom:10px}
+  .card h3{margin:0 0 6px; font-size:1.02rem}
+  .card p{margin:0; color:var(--muted); font-size:.9rem}
+
+  /* Steps */
+  .steps{counter-reset:step; display:grid; gap:12px}
+  .step{
+    display:flex; gap:16px; align-items:flex-start;
+    background:var(--surface); border:1px solid rgba(255,255,255,.07);
+    border-radius:16px; padding:16px 18px;
+  }
+  .step .num{
+    flex:0 0 40px; height:40px; border-radius:12px; display:grid; place-items:center;
+    background:linear-gradient(145deg,var(--primary),var(--primary-dark));
+    font-weight:900; color:#fff; font-size:.95rem;
+  }
+  .step h3{margin:0 0 3px; font-size:1rem}
+  .step p{margin:0; color:var(--muted); font-size:.9rem}
+  .step .tag{color:var(--accent); font-size:.82rem}
+
+  /* Modes */
+  .two{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px}
+  .mode{background:var(--surface); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:22px}
+  .mode h3{margin:0 0 8px; display:flex; align-items:center; gap:9px}
+  .mode ul{margin:0; padding-inline-start:20px; color:var(--muted); font-size:.9rem}
+  .mode li{margin:4px 0}
+
+  /* Table */
+  .table-wrap{overflow-x:auto; border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); background:var(--surface)}
+  table{border-collapse:collapse; width:100%; min-width:640px; font-size:.9rem}
+  th,td{padding:13px 16px; text-align:right; border-bottom:1px solid rgba(255,255,255,.06); vertical-align:top}
+  th{background:rgba(255,255,255,.04); color:#CFC6FF; font-weight:800; white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  td:first-child{white-space:nowrap; font-weight:700}
+  td.when{color:var(--muted)}
+
+  /* AI */
+  .ai{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px}
+  .ai .card{background:linear-gradient(160deg,rgba(124,92,255,.16),var(--surface))}
+  .code{
+    margin-top:14px; background:#080B14; border:1px solid rgba(255,255,255,.1);
+    border-radius:12px; padding:12px 14px; font-size:.8rem; color:#B9C4E6;
+    overflow-x:auto; white-space:pre; direction:ltr; text-align:left;
+  }
+
+  /* Download */
+  .download{
+    background:radial-gradient(1200px 300px at 50% -60%,rgba(124,92,255,.4),transparent 60%),
+               linear-gradient(180deg,var(--bg3),var(--bg2));
+    border:1px solid rgba(124,92,255,.3); border-radius:26px;
+    padding:34px 22px; text-align:center;
+  }
+  .download h2{margin-bottom:6px}
+  .download .sub{margin-bottom:22px}
+  .mirrors{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:18px}
+  .mirrors a{
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12);
+    color:var(--text); padding:10px 16px; border-radius:11px; font-size:.88rem;
+  }
+  .mirrors a:hover{background:rgba(255,255,255,.1); text-decoration:none}
+  .sha{
+    margin-top:18px; color:var(--muted); font-size:.78rem; word-break:break-all;
+  }
+  .sha code{background:rgba(0,0,0,.3); padding:3px 7px; border-radius:6px}
+
+  /* Install */
+  .install{counter-reset:i; display:grid; gap:10px; max-width:760px; margin-inline:auto}
+  .install div{
+    background:var(--surface); border:1px solid rgba(255,255,255,.07);
+    border-radius:12px; padding:12px 16px; color:var(--muted); font-size:.9rem;
+  }
+  .install div::before{
+    counter-increment:i; content:counter(i);
+    display:inline-grid; place-items:center; width:24px; height:24px; margin-inline-end:10px;
+    border-radius:50%; background:var(--primary); color:#fff; font-weight:800; font-size:.8rem;
+  }
+
+  /* Footer */
+  footer{border-top:1px solid rgba(255,255,255,.07); padding:28px 0 44px; color:var(--muted); font-size:.85rem; text-align:center}
+  footer .links{display:flex; gap:18px; justify-content:center; flex-wrap:wrap; margin-bottom:10px}
+  .heart{color:var(--danger)}
+
+  @media (max-width:520px){
+    .nav a.ghost span{display:none}
+    .hero{padding:44px 0 30px}
+    section{padding:32px 0}
+    .notice{flex-direction:column; gap:8px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="logo">🎭</span> برا السيرة</div>
+    <div class="spacer"></div>
+    <a class="ghost" href="https://github.com/ZAIN-WZ/barra-elsira" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+    <a class="ghost" href="#download">تحميل</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap inner">
+      <div class="pill">✦ مجانية بالكامل · بلا إعلانات · بلا إنترنت</div>
+      <h1>سيرة واحدة…<br><span class="grad">وواحد منكم براها</span></h1>
+      <p class="lead">
+        لعبة تخمين جماعية للأندرويد. الجميع يعرف السيرة إلا واحداً، وعليه أن يتصرّف
+        كأنه يعرفها. اسألوا، صوّتوا، واكتشفوا من يدّعي — ثم خمّن هو السيرة ليقلب الطاولة.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="../dist/barra-elsira.apk" download>⬇️ تحميل APK</a>
+        <a class="btn secondary" href="#how">🎮 طريقة اللعب</a>
+      </div>
+      <div class="meta">
+        <span>📦 ~485 كيلوبايت</span>
+        <span>🤖 Android 8+</span>
+        <span>🔒 بلا صلاحيات تقريباً</span>
+        <span>🕹️ 680+ سيرة · 53 حكماً</span>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="notice">
+        <div class="icon">💸</div>
+        <div>
+          <h3>لا محفظة، لا طاقة، لا «اشترك لتكمل»</h3>
+          <p>
+            في ألعاب مشابهة كثيرة بتطلب منك تدفع لتفتح جولة، أو تشاهد إعلاناً قبل كل سؤال،
+            أو تشتري «طاقة» عشان تكمل اللعب. هنا لا يوجد أي شيء من هذا. اللعبة كاملة من أول
+            يوم: كل الأنواع، كل الأوضاع، كل الأدوات. إذا عجبتك، شاركها مع شلتك — هذا كل المطلوب. 🙂
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="shots">
+        <figure>
+          <img src="screenshots/01-home.png" alt="الشاشة الرئيسية للعبة برا السيرة" loading="lazy" />
+          <figcaption>الواجهة الرئيسية</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/02-setup.png" alt="شاشة إعداد اللعبة واختيار الوضع" loading="lazy" />
+          <figcaption>إعداد اللعبة والأوضاع</figcaption>
+        </figure>
+        <figure>
+          <img src="screenshots/03-modes.png" alt="أوضاع اللعب والأحكام" loading="lazy" />
+          <figcaption>الأوضاع والأحكام</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>✨ ليش هاللعبة؟</h2>
+          <p class="sub">بسيطة، خفيفة، وكل شيء فيها بين يديك.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card"><span class="emoji">📴</span><h3>تعمل دون إنترنت</h3><p>التطبيق لا يطلب صلاحية الإنترنت أصلاً. كل شيء محفوظ على جهازك.</p></div>
+        <div class="card"><span class="emoji">🚫</span><h3>بلا إعلانات أو تتبّع</h3><p>لا Firebase، ولا سحابة، ولا تحليلات، ولا جمع بيانات.</p></div>
+        <div class="card"><span class="emoji">🇸🇾</span><h3>طابع سوري</h3><p>680+ سيرة و53 حكماً بكلمات ومواقف من الحياة اليومية الشامية.</p></div>
+        <div class="card"><span class="emoji">🎒</span><h3>10 أدوات</h3><p>كشف، حذف خيارات، تخطي جولة، تغيير حكم، ونقاط — كل أداة في وقتها.</p></div>
+        <div class="card"><span class="emoji">❤️</span><h3>وضعان</h3><p>وضع النقاط بلا نهاية، ووضع الأعضاء بثلاثة قلوب لكل لاعب.</p></div>
+        <div class="card"><span class="emoji">💾</span><h3>نسخ احتياطي كامل</h3><p>صدّر واستورد كل شيء في ملف ZIP واحد: السير، الأحكام، اللاعبون، النقاط، والسجل.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>🎮 طريقة اللعب</h2>
+          <p class="sub">ثماني خطوات، بلا مؤقت وبلا نص سؤال مفروض.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">١</div><div><h3>اختيار النوع</h3><p>اختاروا نوع السيرة، أو اتركوا التطبيق يغيّره عشوائياً كل جولة.</p></div></div>
+        <div class="step"><div class="num">٢</div><div><h3>توزيع الأدوار</h3><p>مرّر الجهاز على كل لاعب. الجميع يرى السيرة، وواحد فقط يرى أنه «برا السيرة».</p></div></div>
+        <div class="step"><div class="num">٣</div><div><h3>الأسئلة الأساسية</h3><p>أربعة أدوار: كل لاعب يسأل اللي بعده سؤالاً عن السيرة، والجميع يسمع الجواب. <span class="tag">لا مؤقت ولا نص مفروض</span></p></div></div>
+        <div class="step"><div class="num">٤</div><div><h3>بروتوكول السؤال</h3><p>بعد الأربعة، السؤال يمشي بالدور: كل لاعب يسأل اللي بعده. السائل محدَّد، وأنتم تختارون فقط <b>من يجاوب</b> — والسائل لا يظهر بين الخيارات.</p></div></div>
+        <div class="step"><div class="num">٥</div><div><h3>التصويت السري</h3><p>صوّتوا سراً: من هو برا السيرة؟ كل من يصيب الهدف يحصل على نقاط.</p></div></div>
+        <div class="step"><div class="num">٦</div><div><h3>الكشف</h3><p>تُعلن النتيجة بأسلوب خلط الأسماء، ثم يظهر: هل انكشف برا السيرة أم هرب؟</p></div></div>
+        <div class="step"><div class="num">٧</div><div><h3>التخمين</h3><p>يُعرض على برا السيرة 12 خياراً، ويحاول اختيار السيرة الصحيحة. إذا عرفها، يحصل على 100 نقطة.</p></div></div>
+        <div class="step"><div class="num">٨</div><div><h3>النتائج والحكم</h3><p>تُحتسب النقاط، ثم يُختار الحكم (عشوائي، يدوي، أو بلا حكم)، وتبدأ الجولة التالية.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>⚙️ الأوضاع والخيارات</h2>
+          <p class="sub">اختاروا أسلوبكم قبل كل جولة.</p>
+        </div>
+      </div>
+      <div class="two">
+        <div class="mode">
+          <h3>🏆 وضع النقاط</h3>
+          <p style="color:var(--muted);margin:0 0 8px;font-size:.92rem">بلا نهاية. اجمع النقاط وتصدّر بين أصحابك.</p>
+          <ul>
+            <li>من يصوّت صحيحاً يكسب نقاطاً.</li>
+            <li>برا السيرة يكسب 100 إذا عرف السيرة أو لم يُكتشف.</li>
+            <li>توزيع الجوائز: أول 50% ثم 30% إضافية.</li>
+          </ul>
+        </div>
+        <div class="mode">
+          <h3>❤️ وضع الأعضاء</h3>
+          <p style="color:var(--muted);margin:0 0 8px;font-size:.92rem">3 قلوب لكل لاعب، وآخر من يبقى يفوز.</p>
+          <ul>
+            <li>من يصوّت خطأً يفقد قلباً.</li>
+            <li>برا السيرة يفقد قلباً إذا انكشف.</li>
+            <li>قلب واحد كحد أقصى لكل جولة.</li>
+          </ul>
+        </div>
+        <div class="mode">
+          <h3>⚖️ الأحكام</h3>
+          <ul>
+            <li><b>🎲 عشوائي:</b> تتبدّل الأحكام ثم تثبت على واحد، ويمكن إعادة الاختيار.</li>
+            <li><b>📝 يدوي:</b> اختاروا من القائمة أو اكتبوا حكماً.</li>
+            <li><b>🚫 بدون:</b> جولات بلا أحكام.</li>
+          </ul>
+        </div>
+        <div class="mode">
+          <h3>🎛️ خيارات إضافية</h3>
+          <ul>
+            <li>معاقبة الإجابة المضللة: −50 نقطة يدوياً.</li>
+            <li>تفعيل القدرات والجوائز بعد التصويت الصحيح.</li>
+            <li>تغيير نوع السيرة قبل أي جولة جديدة.</li>
+            <li>3 لاعبين كحد أدنى، وبلا حد أقصى.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>🎒 الأدوات والقدرات</h2>
+          <p class="sub">10 أدوات، ولا تظهر إلا في مرحلتها المناسبة.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>الأداة</th><th>الوصف</th><th>متى تظهر</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>🕵️ كشف برا السيرة</td><td>تكشف لك هوية برا السيرة.</td><td class="when">لأبناء السيرة عند البطاقة أو الأسئلة</td></tr>
+            <tr><td>🔎 كشف السيرة</td><td>تكشف السيرة الحقيقية كاملة.</td><td class="when">لبرا السيرة عند البطاقة أو الأسئلة</td></tr>
+            <tr><td>⏭️ تخطي الجولة</td><td>تُنهي الجولة الحالية وتبدأ جديدة.</td><td class="when">لبرا السيرة في الأسئلة أو التخمين</td></tr>
+            <tr><td>✂️ حذف خيارين</td><td>تحذف خيارين خاطئين من التخمين.</td><td class="when">لبرا السيرة في التخمين</td></tr>
+            <tr><td>✂️ حذف أربعة</td><td>تحذف أربعة خيارات خاطئة.</td><td class="when">لبرا السيرة في التخمين</td></tr>
+            <tr><td>✂️ حذف خمسة</td><td>تحذف خمسة خيارات خاطئة.</td><td class="when">لبرا السيرة في التخمين</td></tr>
+            <tr><td>🔁 تغيير الحكم</td><td>تفتح اختيار حكم جديد بدل الحالي.</td><td class="when">لبرا السيرة بعد التصويت</td></tr>
+            <tr><td>🤐 منع الحكم</td><td>تُلغي حكم هذه الجولة بالكامل.</td><td class="when">لبرا السيرة بعد التصويت</td></tr>
+            <tr><td>⬆️ زيادة 100</td><td>تزيد لك 100 نقطة فوراً.</td><td class="when">لأي لاعب بعد التصويت</td></tr>
+            <tr><td>⬇️ إنقاص 100</td><td>تنقص 100 نقطة من جميع اللاعبين الآخرين.</td><td class="when">لأي لاعب بعد التصويت</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>🧠 السير والأحكام بالذكاء الاصطناعي</h2>
+          <p class="sub">اللعبة تولّد برومبت جاهزاً؛ تنسخه لأي مساعد ذكاء اصطناعي، ثم تلصق الرد.</p>
+        </div>
+      </div>
+      <div class="ai">
+        <div class="card">
+          <span class="emoji">📚</span>
+          <h3>توليد نوع سير كامل</h3>
+          <p>
+            اكتب اسم النوع وعدد السير (10–150)، انسخ البرومبت الطويل، ثم الصق الرد.
+            كل سطر يصبح سيرة مستقلة. التطبيق يزيل التكرار والأسطر غير الصالحة وينشئ النوع بضغطة.
+          </p>
+          <div class="code">شاورما
+كنافة
+باص
+تاكسي
+مقهى</div>
+          <p style="margin-top:12px;font-size:.82rem;color:var(--muted)">كلمة عربية واحدة بسيطة في كل سطر — بطابع سوري شامي.</p>
+        </div>
+        <div class="card">
+          <span class="emoji">⚖️</span>
+          <h3>توليد أحكام متنوعة</h3>
+          <p>
+            اختر الفئة (مضحكة/تحدي/محرجة/جماعية)، والموضوع من 13 موضوعاً، والعدد من 3 إلى 40.
+            البرومبت يفرض أن 70% من الأحكام مرتبطة بالموضوع، ويوزّعها على 7 قوالب مختلفة.
+          </p>
+          <div class="code">{"ahkam":[{"text":"...","mood":"..."}]}</div>
+          <p style="margin-top:12px;font-size:.82rem;color:var(--muted)">رد JSON صارم فقط — بلا شرح أو Markdown.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <div class="download">
+        <h2>⬇️ حمّل اللعبة</h2>
+        <p class="sub">ملف واحد صغير، ويعمل مباشرة. لا حساب، لا تسجيل، لا انتظار.</p>
+        <div class="cta">
+          <a class="btn primary" href="../dist/barra-elsira.apk" download>تحميل APK — ~485 كيلوبايت</a>
+        </div>
+        <div class="mirrors">
+          <a href="https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/dist/barra-elsira.apk">jsDelivr</a>
+          <a href="https://fastly.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/dist/barra-elsira.apk">Fastly</a>
+          <a href="https://gcore.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/dist/barra-elsira.apk">Gcore</a>
+          <a href="https://cdn.statically.io/gh/ZAIN-WZ/barra-elsira/main/dist/barra-elsira.apk">Statically</a>
+          <a href="https://github.com/ZAIN-WZ/barra-elsira/releases/latest/download/barra-elsira.apk">GitHub Releases</a>
+        </div>
+        <p class="sha">SHA-256: <code class="mono">301687711e5991c162a27c323edaae374bc5c0a76b4dfa35cc712968bc10e861</code></p>
+        <p style="margin-top:10px;color:var(--muted);font-size:.85rem">
+          إذا لم يعمل رابط، جرّب الذي بعده. الروابط تُخدّم نفس الملف من شبكات CDN مختلفة،
+          وغالباً تعمل في سوريا بدون VPN.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>📲 التثبيت</h2>
+          <p class="sub">ثلاث خطوات فقط.</p>
+        </div>
+      </div>
+      <div class="install">
+        <div>نزّل ملف <span class="mono">barra-elsira.apk</span> من أي رابط فوق.</div>
+        <div>افتح الملف، وإذا ظهر تحذير فاسمح بـ «تثبيت التطبيقات من مصادر غير معروفة» لهذا الملف.</div>
+        <div>ثبّت وافتح اللعبة — ووزّع الأدوار على شلتك.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>🔐 الخصوصية</h2>
+          <p class="sub">كل شيء على جهازك، وأنت من يملك نسخة احتياطية كاملة.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card"><span class="emoji">📡</span><h3>بلا إنترنت</h3><p>لا صلاحية INTERNET في التطبيق أصلاً.</p></div>
+        <div class="card"><span class="emoji">🕵️</span><h3>بلا تتبّع</h3><p>لا إعلانات، ولا تحليلات، ولا جمع بيانات.</p></div>
+        <div class="card"><span class="emoji">💾</span><h3>بياناتك لك</h3><p>صدّر كل شيء في ZIP واستوردها وقت ما تحب.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/ZAIN-WZ/barra-elsira">المستودع على GitHub</a>
+      <a href="https://github.com/ZAIN-WZ/barra-elsira/blob/main/LICENSE">رخصة MIT</a>
+      <a href="https://github.com/ZAIN-WZ/barra-elsira/releases">الإصدارات</a>
+    </div>
+    <div>صُنعت بحب <span class="heart">♥</span> وبالذكاء الاصطناعي · تعمل بالكامل دون إنترنت</div>
+    <div style="margin-top:6px;font-size:.78rem;opacity:.7">مشروع مستقل، وغير مرتبط بأي شركة أو لعبة تجارية.</div>
+  </div>
+</footer>
+
+</body>
+</html>
