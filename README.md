@@ -144,7 +144,9 @@
 ## 📥 التحميل
 
 ### الطريقة الأسهل
-[**افتح صفحة التحميل**](https://raw.githack.com/ZAIN-WZ/barra-elsira/main/docs/index.html) — صفحة خفيفة فيها زر تحميل مباشر وروابط بديلة.
+[**افتح صفحة التحميل**](https://zain-wz.github.io/barra-elsira/) — صفحة خفيفة فيها زر تحميل مباشر وروابط بديلة.
+
+إذا لم تفتح صفحة GitHub Pages عندك، جرّب [نسخة raw.githack](https://raw.githack.com/ZAIN-WZ/barra-elsira/main/docs/index.html).
 
 ### تحميل APK مباشرة
 
