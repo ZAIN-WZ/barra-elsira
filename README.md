@@ -2,7 +2,7 @@
 
 # 🎭 برا السيرة
 
-**🌐 صفحة التحميل:** [**افتح الصفحة**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/download.xhtml)
+**🌐 صفحة التحميل:** [**افتح الصفحة**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/app.xhtml)
 **📥 تحميل APK مباشرة:** [**اضغط هنا**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.1/dist/barra-elsira.apk)
 
 > 🆕 **1.0.1:** إصلاح «الاستبدال الكامل» عند استيراد النسخة الاحتياطية، وتحديث الأرقام فوراً بعد الاستيراد.
@@ -23,8 +23,9 @@
 <p align="center">
   <img src="https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/screenshots/01-home.png" width="250" alt="الشاشة الرئيسية" />
   &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/screenshots/02-setup.png" width="250" alt="إعداد اللعبة" />
-  <img src="https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/screenshots/03-modes.png" width="250" alt="الأوضاع والأحكام" />
+  <img src="https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/screenshots/02-categories.png" width="250" alt="اختيار نوع السيرة" />
+  &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/screenshots/03-setup.png" width="250" alt="إعداد اللعبة واللاعبين" />
 </p>
 
 ## 💡 الفكرة
@@ -149,7 +150,7 @@
 ## 📥 التحميل
 
 ### الطريقة الأسهل
-[**افتح صفحة التحميل**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/download.xhtml) — صفحة واحدة مستقلة، الصور مدمجة داخلها، وزر التحميل مباشر.
+[**افتح صفحة التحميل**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/app.xhtml) — صفحة واحدة مستقلة، الصور مدمجة داخلها، وزر التحميل مباشر.
 
 إذا لم تفتح صفحة jsDelivr عندك، جرّب [نسخة GitHub Pages](https://zain-wz.github.io/barra-elsira/).
 
