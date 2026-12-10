@@ -190,6 +190,8 @@ public class GameActivity extends BaseActivity {
         guessOptions = new ArrayList<>(opts);
         currentSira = opts.get(0);
         usedSiras.add(currentSira.id);
+        // خلط الخيارات بعد اختيار السيرة الصحيحة، حتى لا تكون الإجابة الصحيحة دائماً أول خيار
+        Collections.shuffle(guessOptions, rnd);
 
         List<Player> active = activePlayers();
         outsider = active.get(rnd.nextInt(active.size()));
@@ -369,8 +371,11 @@ public class GameActivity extends BaseActivity {
         basicAskIndex = index;
         customAskerId = -1;
         customTargetId = -1;
-        Player asker = active.get(index % active.size());
-        Player target = active.get((index + 1) % active.size());
+        int activeCount = active.size();
+        boolean lastBasic = index == BASIC_ASKS - 1;
+        // آخر سؤال أساسي: آخر لاعب يسأل أول لاعب، فتكتمل الدائرة
+        Player asker = lastBasic ? active.get(activeCount - 1) : active.get(index % activeCount);
+        Player target = lastBasic ? active.get(0) : active.get((index + 1) % activeCount);
 
         LinearLayout s = screen(true);
         LinearLayout head = row();
@@ -445,7 +450,7 @@ public class GameActivity extends BaseActivity {
             progress.addView(bar);
         }
         s.addView(progress);
-        TextView count = label((index + 1) + " من " + BASIC_ASKS + " • كل واحد يسأل اللي بعده", 11, COL_MUTED);
+        TextView count = label((index + 1) + " من " + BASIC_ASKS + " • " + (lastBasic ? "آخر لاعب يسأل أول لاعب" : "كل واحد يسأل اللي بعده"), 11, COL_MUTED);
         count.setGravity(Gravity.CENTER);
         count.setPadding(0, dp(8), 0, 0);
         s.addView(count);
