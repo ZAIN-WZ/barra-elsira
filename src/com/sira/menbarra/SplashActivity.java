@@ -10,7 +10,9 @@ import android.os.Looper;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -28,12 +30,13 @@ public class SplashActivity extends BaseActivity {
         group.setGravity(Gravity.CENTER);
         group.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
 
-        TextView badge = tv("🕵️", 56, Color.WHITE, false);
-        badge.setGravity(Gravity.CENTER);
-        badge.setBackgroundResource(R.drawable.bg_avatar);
-        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(dp(116), dp(116));
+        ImageView badge = new ImageView(this);
+        badge.setImageResource(R.drawable.brand_icon);
+        badge.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        badge.setContentDescription("شعار برا السيرة");
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(dp(120), dp(120));
         badge.setLayoutParams(blp);
-        badge.setElevation(dp(12));
+        badge.setElevation(dp(14));
 
         TextView name = tv("برا السيرة", 40, Color.WHITE, true);
         name.setGravity(Gravity.CENTER);
@@ -53,11 +56,13 @@ public class SplashActivity extends BaseActivity {
         group.addView(tag);
         root.addView(group, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        badge.setScaleX(0.5f); badge.setScaleY(0.5f); badge.setAlpha(0f);
-        name.setAlpha(0f); tag.setAlpha(0f);
-        badge.animate().scaleX(1f).scaleY(1f).alpha(1f).setDuration(520).start();
-        name.animate().alpha(1f).translationY(0).setStartDelay(180).setDuration(420).start();
-        tag.animate().alpha(1f).setStartDelay(420).setDuration(420).start();
+        badge.setScaleX(0.6f); badge.setScaleY(0.6f); badge.setAlpha(0f);
+        name.setAlpha(0f); name.setTranslationY(dp(18)); tag.setAlpha(0f);
+        badge.animate().scaleX(1f).scaleY(1f).alpha(1f)
+                .setInterpolator(new OvershootInterpolator(1.5f))
+                .setDuration(620).start();
+        name.animate().alpha(1f).translationY(0).setStartDelay(220).setDuration(460).start();
+        tag.animate().alpha(1f).setStartDelay(460).setDuration(420).start();
 
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             startActivity(new Intent(SplashActivity.this, MainActivity.class));

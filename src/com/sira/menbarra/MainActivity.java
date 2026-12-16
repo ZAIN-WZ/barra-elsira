@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -20,10 +21,12 @@ public class MainActivity extends BaseActivity {
         LinearLayout s = screen(true);
 
         LinearLayout brand = row();
-        TextView logo = tv("🎭", 30, 0xFFFFFFFF, false);
-        logo.setGravity(Gravity.CENTER);
-        logo.setBackgroundResource(R.drawable.bg_avatar);
-        logo.setLayoutParams(new LinearLayout.LayoutParams(dp(54), dp(54)));
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.drawable.brand_icon);
+        logo.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        logo.setContentDescription("شعار برا السيرة");
+        logo.setElevation(dp(6));
+        logo.setLayoutParams(new LinearLayout.LayoutParams(dp(56), dp(56)));
         brand.addView(logo);
         brand.addView(hspace(12));
         LinearLayout names = column();
