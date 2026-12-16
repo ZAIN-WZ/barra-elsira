@@ -3,9 +3,9 @@
 # 🎭 برا السيرة
 
 **🌐 صفحة التحميل:** [**افتح الصفحة**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/app.xhtml)
-**📥 تحميل APK مباشرة:** [**اضغط هنا**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.6/dist/barra-elsira.apk)
+**📥 تحميل APK مباشرة:** [**اضغط هنا**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.7/dist/barra-elsira.apk)
 
-> 🆕 **1.0.6:** خلفية ليلية مخصصة (توهجات ونجوم خافتة)، لمعة للبطاقة الرئيسية، تحسين عجلة الأحكام، استجابة ضغط للبطاقات، وإصلاح ظهور قصاصات الاحتفال في النتائج النهائية.
+> 🆕 **1.0.7:** واجهة رئيسية جديدة بالكامل (بطاقة ترحيب + إحصائيات حية + صفوف إجراءات)، تصنيفات بألوان متدرجة، أسئلة أساسية بعدد اللاعبين (كل لاعب يسأل اللي بعده والأخير يسأل الأول)، وحذف الشروحات الزائدة من شاشات اللعب.
 
 **سيرة واحدة… وواحد منكم براها.**
 
@@ -159,9 +159,9 @@
 | الرابط | ملاحظات |
 |---|---|
 | [GitHub Releases](https://github.com/ZAIN-WZ/barra-elsira/releases/latest/download/barra-elsira.apk) | الرابط الرسمي |
-| [jsDelivr](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.6/dist/barra-elsira.apk) | CDN عالمي — يعمل عادةً في سوريا بدون VPN |
-| [Fastly jsDelivr](https://fastly.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.6/dist/barra-elsira.apk) | مرآة بديلة |
-| [Gcore jsDelivr](https://gcore.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.6/dist/barra-elsira.apk) | مرآة بديلة |
+| [jsDelivr](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.7/dist/barra-elsira.apk) | CDN عالمي — يعمل عادةً في سوريا بدون VPN |
+| [Fastly jsDelivr](https://fastly.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.7/dist/barra-elsira.apk) | مرآة بديلة |
+| [Gcore jsDelivr](https://gcore.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.7/dist/barra-elsira.apk) | مرآة بديلة |
 
 > **لماذا عدة روابط؟** بعض مزوّدي الاستضافة قد يكونون محجوبين أو بطيئين في بعض
 > البلدان. الروابط أعلاه تُخدّم نفس الملف من شبكات CDN مختلفة، فإذا لم يعمل رابط
@@ -172,13 +172,13 @@
 2. افتحه، وإذا ظهر تحذير فاسمح بـ **«تثبيت التطبيقات من مصادر غير معروفة»** لهذا الملف.
 3. ثبّت وافتح اللعبة.
 
-- **الحجم:** ~558 كيلوبايت فقط.
+- **الحجم:** ~542 كيلوبايت فقط.
 - **يتطلب:** Android 8.0 (API 26) أو أحدث.
 - **الصلاحيات:** لا شيء تقريباً — لا إنترنت، لا موقع، لا جهات اتصال، لا كاميرا.
 
 ### التحقق من الملف
 ```
-SHA-256: de0a024e4609b910bd330eace1288dafaec887fe3f21c38799a2d7b28f4a28b8
+SHA-256: 88851d456b958f4877dd7aed3cf5932e07bb1e87c4f317b6d4426b7cd82e3194
 ```
 
 ## 🔐 الخصوصية

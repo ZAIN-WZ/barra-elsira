@@ -94,7 +94,6 @@ public class GameActivity extends BaseActivity {
     private int customTargetId = -1;
     private int freeAskTurn = 0;
     private int freeTargetId = -1;
-    private static final int BASIC_ASKS = 4;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -253,7 +252,7 @@ public class GameActivity extends BaseActivity {
         center.addView(space(16));
         center.addView(tv(p.name, 26, COL_TEXT, true));
         center.addView(space(6));
-        TextView hint = label("مرّر الجهاز إلى " + p.name + " فقط\nلا يُسمح للنظر إلى الشاشة الآن", 13, COL_MUTED);
+        TextView hint = label("مرّر الجهاز إلى " + p.name, 13, COL_MUTED);
         hint.setGravity(Gravity.CENTER);
         center.addView(hint);
         center.addView(space(24));
@@ -304,8 +303,6 @@ public class GameActivity extends BaseActivity {
 
         if (isOut) {
             card.addView(tv("تظاهر أنك تعرف السيرة!", 17, Color.WHITE, true));
-            card.addView(space(6));
-            card.addView(label("استمع جيداً لإجابات الآخرين، اسأل أسئلة ذكية، ولا تكشف أنك لا تعرف. في نهاية الجولة ستخمّن السيرة الصحيحة لتربح ١٠٠ نقطة.", 13, 0xFFF3D6DE));
             card.addView(space(14));
             card.addView(label("النوع: " + activeCategory, 13, 0xFFFFFFFF));
         } else {
@@ -321,11 +318,7 @@ public class GameActivity extends BaseActivity {
                 card.addView(space(10));
                 card.addView(label("تلميحات: " + join(kws.toArray(new String[0]), " • ", 0), 12, 0xFFBDF3E6));
             }
-            card.addView(space(12));
-            card.addView(label("لا تذكر السيرة صراحة. صفها وتحدث عنها دون كشفها.", 12, 0xFFBDF3E6));
         }
-        card.addView(space(16));
-        card.addView(label("لا تُظهر هذه البطاقة لأي لاعب آخر.", 11, 0xCCFFFFFF));
         s.addView(card);
         s.addView(space(18));
 
@@ -362,20 +355,18 @@ public class GameActivity extends BaseActivity {
         showBasicAskTurn(0);
     }
 
-    // أربعة أسئلة أساسية بالدور، بدون فرض نص السؤال
+    // أسئلة أساسية بعدد اللاعبين: كل لاعب يسأل اللي بعده، والأخير يسأل الأول
     private void showBasicAskTurn(int index) {
         uiPhase = "ask";
         List<Player> active = activePlayers();
         if (active.size() < 2) { showVoteIntro(); return; }
-        if (index >= BASIC_ASKS) { showFreeAskMenu(); return; }
+        int basicAsks = active.size();
+        if (index >= basicAsks) { showFreeAskMenu(); return; }
         basicAskIndex = index;
         customAskerId = -1;
         customTargetId = -1;
-        int activeCount = active.size();
-        boolean lastBasic = index == BASIC_ASKS - 1;
-        // آخر سؤال أساسي: آخر لاعب يسأل أول لاعب، فتكتمل الدائرة
-        Player asker = lastBasic ? active.get(activeCount - 1) : active.get(index % activeCount);
-        Player target = lastBasic ? active.get(0) : active.get((index + 1) % activeCount);
+        Player asker = active.get(index);
+        Player target = active.get((index + 1) % basicAsks);
 
         LinearLayout s = screen(true);
         LinearLayout head = row();
@@ -410,11 +401,9 @@ public class GameActivity extends BaseActivity {
         s.addView(space(20));
 
         LinearLayout q = heroCard();
-        q.addView(label("السؤال " + (index + 1) + " من " + BASIC_ASKS, 12, 0xFFD8D3F7));
+        q.addView(label("السؤال " + (index + 1) + " من " + basicAsks, 12, 0xFFD8D3F7));
         q.addView(space(8));
         q.addView(tv(asker.name + " يسأل " + target.name, 22, 0xFFFFFFFF, true));
-        q.addView(space(8));
-        q.addView(label("اسألوه أي سؤال عن السيرة… وخلّي الكل يسمع الجواب. لا تكشف السيرة صراحة.", 12, 0xFFD8D3F7));
         s.addView(q);
         s.addView(space(12));
 
@@ -426,10 +415,10 @@ public class GameActivity extends BaseActivity {
             s.addView(space(8));
         }
 
-        TextView next = primaryButton(index + 1 >= BASIC_ASKS ? "بعد الأسئلة الأربعة • السؤال بالدور" : "السؤال التالي");
+        TextView next = primaryButton(index + 1 >= basicAsks ? "التالي • السؤال بالدور" : "السؤال التالي");
         next.setOnClickListener(v -> {
             Ui.haptic(v);
-            if (index + 1 >= BASIC_ASKS) showFreeAskMenu();
+            if (index + 1 >= basicAsks) showFreeAskMenu();
             else showBasicAskTurn(index + 1);
         });
         s.addView(next, matchWrap());
@@ -441,7 +430,7 @@ public class GameActivity extends BaseActivity {
         s.addView(space(14));
 
         LinearLayout progress = row();
-        for (int i = 0; i < BASIC_ASKS; i++) {
+        for (int i = 0; i < basicAsks; i++) {
             View bar = new View(this);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(5), 1f);
             lp.leftMargin = dp(2); lp.rightMargin = dp(2);
@@ -450,7 +439,7 @@ public class GameActivity extends BaseActivity {
             progress.addView(bar);
         }
         s.addView(progress);
-        TextView count = label((index + 1) + " من " + BASIC_ASKS + " • " + (lastBasic ? "آخر لاعب يسأل أول لاعب" : "كل واحد يسأل اللي بعده"), 11, COL_MUTED);
+        TextView count = label((index + 1) + " من " + basicAsks, 11, COL_MUTED);
         count.setGravity(Gravity.CENTER);
         count.setPadding(0, dp(8), 0, 0);
         s.addView(count);
@@ -464,7 +453,7 @@ public class GameActivity extends BaseActivity {
         customAskerId = -1;
         customTargetId = -1;
         freeTargetId = -1;
-        Player asker = active.get((BASIC_ASKS + freeAskTurn) % active.size());
+        Player asker = active.get(freeAskTurn % active.size());
 
         LinearLayout s = screen(true);
         LinearLayout head = row();
@@ -481,12 +470,7 @@ public class GameActivity extends BaseActivity {
         s.addView(head);
         s.addView(space(16));
 
-        LinearLayout info = cardAlt();
-        info.addView(tv("بروتوكول السؤال", 15, COL_TEXT, true));
-        info.addView(space(4));
-        info.addView(label("بعد الأسئلة الأربعة الأساسية، السؤال يمشي بالدور: كل لاعب يسأل اللي بعده. السائل محدّد، وانتو بتختاروا مين يجاوب.", 12, COL_MUTED));
-        s.addView(info);
-        s.addView(space(16));
+        s.addView(space(8));
 
         LinearLayout who = column();
         who.setGravity(Gravity.CENTER);
@@ -635,8 +619,6 @@ public class GameActivity extends BaseActivity {
         q.addView(label("سؤال من اختياركم", 12, 0xFFD8D3F7));
         q.addView(space(8));
         q.addView(tv(asker.name + " يسأل " + target.name, 22, 0xFFFFFFFF, true));
-        q.addView(space(8));
-        q.addView(label("اسألوه أي سؤال عن السيرة… وخلّي الكل يسمع الجواب. لا تكشف السيرة صراحة.", 12, 0xFFD8D3F7));
         s.addView(q);
         s.addView(space(12));
 
@@ -677,7 +659,7 @@ public class GameActivity extends BaseActivity {
         center.addView(space(10));
         center.addView(tv("خلصت الأسئلة", 26, COL_TEXT, true));
         center.addView(space(6));
-        TextView hint = label("هل أنتوا جاهزين؟\nصوّتوا على اللاعب اللي بتشكوا إنه برا السيرة.\nالتصويت سري، والجهاز بيدور على كل لاعب.", 14, COL_MUTED);
+        TextView hint = label("صوّتوا على من تشكون أنه برا السيرة.", 14, COL_MUTED);
         hint.setGravity(Gravity.CENTER);
         center.addView(hint);
         center.addView(space(24));
@@ -719,7 +701,7 @@ public class GameActivity extends BaseActivity {
         center.addView(space(16));
         center.addView(tv("حان وقت التخمين", 24, COL_TEXT, true));
         center.addView(space(6));
-        TextView h = label("التصويت انتهى…\nمرّر الجهاز إلى " + outsider.name + " ليخمّن السيرة الصحيحة", 13, COL_MUTED);
+        TextView h = label("مرّر الجهاز إلى " + outsider.name + " ليخمّن السيرة.", 13, COL_MUTED);
         h.setGravity(Gravity.CENTER);
         center.addView(h);
         center.addView(space(24));
@@ -735,9 +717,7 @@ public class GameActivity extends BaseActivity {
         s.addView(label("تخمين برا السيرة", 12, COL_MUTED));
         s.addView(space(6));
         s.addView(tv(outsider.name + "، اختر السيرة الصحيحة:", 20, COL_TEXT, true));
-        s.addView(space(4));
-        s.addView(label("الإجابة الصحيحة = +١٠٠ نقطة لك.", 12, COL_SUCCESS));
-        s.addView(space(12));
+        s.addView(space(10));
 
         List<String> guessTools = validTools(outsider, "guess");
         if (!guessTools.isEmpty()) {
@@ -783,9 +763,6 @@ public class GameActivity extends BaseActivity {
             s.addView(b);
         }
         s.addView(space(8));
-        TextView hint = label("لا يوجد عقاب على التخمين الخاطئ… فقط خسارة الفرصة.", 11, COL_MUTED);
-        hint.setGravity(Gravity.CENTER);
-        s.addView(hint, matchWrap());
     }
 
     // ======================= reveal before guess =======================
@@ -802,16 +779,8 @@ public class GameActivity extends BaseActivity {
         hero.addView(tv(caught ? "تم كشف برا السيرة!" : (tie ? "تعادل في التصويت… ما في متهم رئيسي" : "برا السيرة هرب من التصويت!"), 21, 0xFFFFFFFF, true));
         hero.addView(space(8));
         hero.addView(label("برا السيرة كان: " + outsider.name, 15, 0xFFF5F7FF));
-        if (accusedId != null) hero.addView(label("أكثر من صوّتوا عليه: " + nameOf(accusedId), 13, 0xFFF5F7FF));
-        else if (tie) hero.addView(label("كل صوت محفوظ، والنقاط تُحسب للإجابة الصحيحة فقط.", 13, 0xFFF5F7FF));
+        if (accusedId != null) hero.addView(label("الأكثر تصويتاً: " + nameOf(accusedId), 13, 0xFFF5F7FF));
         s.addView(hero);
-        s.addView(space(16));
-
-        LinearLayout note = card();
-        note.addView(tv("🎯 قبل النقاط… نسأل برا السيرة", 15, COL_TEXT, true));
-        note.addView(space(6));
-        note.addView(label("التصويت خلص. هلق منمرّر الجهاز لـ " + outsider.name + " ليخمّن السيرة الصحيحة. إذا عرفها، بتربح ١٠٠ نقطة، وإذا ما عرفها… بتخسر فرصتها.", 13, COL_MUTED));
-        s.addView(note);
         s.addView(space(16));
 
         TextView go = primaryButton("🎯 اسأل " + outsider.name + " عن السيرة");
@@ -842,7 +811,6 @@ public class GameActivity extends BaseActivity {
         s.addView(space(8));
         s.addView(tv("من تعتقد أنه برا السيرة؟", 20, COL_TEXT, true));
         s.addView(space(4));
-        s.addView(label("لا يمكنك التصويت لنفسك. سيبقى اختيارك مخفياً.", 12, COL_MUTED));
         s.addView(space(14));
 
         List<Player> candidates = new ArrayList<>();
@@ -1082,9 +1050,7 @@ public class GameActivity extends BaseActivity {
             if (!withTools.isEmpty()) {
                 LinearLayout ab = cardAlt();
                 ab.addView(tv("🎒 أداة بعد التصويت", 14, COL_ACCENT, true));
-                ab.addView(space(4));
-                ab.addView(label("تغيير/منع الحكم، أو زيادة/إنقاص النقاط — حسب الأداة التي يملكها اللاعب.", 12, COL_MUTED));
-                ab.addView(space(8));
+                ab.addView(space(6));
                 TextView pickTool = secondaryButton("اختيار اللاعب والأداة");
                 pickTool.setOnClickListener(v -> { Ui.haptic(v); showResultsToolPicker(withTools); });
                 ab.addView(pickTool, matchWrap());
@@ -1107,8 +1073,6 @@ public class GameActivity extends BaseActivity {
                 r.addView(tv(right ? "✓ +١٠٠" : "✗ ٠", 13, right ? COL_SUCCESS : COL_MUTED, true));
                 voteCard.addView(r);
             }
-            voteCard.addView(space(4));
-            voteCard.addView(label("الإجابة الصحيحة = ١٠٠ نقطة، والإجابة الخاطئة = ٠.", 11, COL_MUTED));
             s.addView(voteCard);
             s.addView(space(12));
         }
@@ -1267,7 +1231,7 @@ public class GameActivity extends BaseActivity {
     private void showPenaltyDialog() {
         LinearLayout box = column();
         box.setPadding(dp(18), dp(10), dp(18), 0);
-        box.addView(label("اختر اللاعبين الذين أعطوا إجابة مضللة. سيُخصم من كل لاعب ٥٠ نقطة.", 12, COL_MUTED));
+        box.addView(label("اختر من أعطى إجابة مضللة.", 12, COL_MUTED));
         box.addView(space(8));
         List<CheckBox> boxes = new ArrayList<>();
         List<Player> active = activePlayers();
@@ -1350,7 +1314,7 @@ public class GameActivity extends BaseActivity {
         LinearLayout box = column();
         box.setPadding(dp(18), dp(8), dp(18), dp(4));
         box.setGravity(Gravity.CENTER);
-        box.addView(label("تتبدّل الأحكام بسرعة… ثم تثبت على حكم واحد عشوائياً.", 12, COL_MUTED));
+        box.addView(label("حكم عشوائي بعد كل جولة.", 12, COL_MUTED));
         box.addView(space(10));
 
         final TextView display = tv("اضغط «ابدأ الاختيار»", 18, COL_MUTED, true);
@@ -1462,7 +1426,7 @@ public class GameActivity extends BaseActivity {
     private void showManualHokmDialog() {
         LinearLayout box = column();
         box.setPadding(dp(18), dp(10), dp(18), 0);
-        box.addView(label("اختر حكماً جاهزاً، أو اكتب حكماً من عندك.", 12, COL_MUTED));
+        box.addView(label("اختر حكماً أو اكتبه.", 12, COL_MUTED));
         box.addView(space(10));
 
         List<Hokm> all = db.hokm(null);

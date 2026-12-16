@@ -265,6 +265,16 @@ public abstract class BaseActivity extends Activity {
 
     protected LinearLayout sectionHeader(String heading, String side) {
         LinearLayout r = row();
+        View bar = new View(this);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(COL_ACCENT);
+        bg.setCornerRadius(dp(2));
+        bar.setBackground(bg);
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(dp(4), dp(18));
+        blp.leftMargin = dp(2);
+        blp.rightMargin = dp(10);
+        bar.setLayoutParams(blp);
+        r.addView(bar);
         TextView t = title(heading, 17);
         r.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         if (side != null) r.addView(label(side, 12, COL_MUTED));

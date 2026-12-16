@@ -2,27 +2,27 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape>
-            <gradient android:angle="270" android:startColor="#080B14" android:centerColor="#0E1428" android:endColor="#141A33" android:type="linear" />
+            <gradient android:angle="270" android:startColor="#070A13" android:centerColor="#0E1428" android:endColor="#161C38" android:type="linear" />
         </shape>
     </item>
-
-    <!-- توهّج بنفسجي خافت أعلى اليمين -->
-    <item android:gravity="top|right" android:width="340dp" android:height="340dp">
+    <item android:gravity="top|right" android:width="390dp" android:height="390dp">
         <shape android:shape="oval">
-            <gradient android:type="radial" android:gradientRadius="170dp"
-                android:startColor="#267C5CFF" android:centerColor="#0F7C5CFF" android:endColor="#007C5CFF" />
+            <gradient android:type="radial" android:gradientRadius="195dp"
+                android:startColor="#3D7C5CFF" android:centerColor="#1A7C5CFF" android:endColor="#007C5CFF" />
         </shape>
     </item>
-
-    <!-- توهّج سماوي خافت أسفل اليسار -->
-    <item android:gravity="bottom|left" android:width="320dp" android:height="320dp">
+    <item android:gravity="bottom|left" android:width="360dp" android:height="360dp">
         <shape android:shape="oval">
-            <gradient android:type="radial" android:gradientRadius="160dp"
-                android:startColor="#1722D3EE" android:centerColor="#0822D3EE" android:endColor="#0022D3EE" />
+            <gradient android:type="radial" android:gradientRadius="180dp"
+                android:startColor="#2422D3EE" android:centerColor="#1022D3EE" android:endColor="#0022D3EE" />
         </shape>
     </item>
-
-    <!-- غبار نجوم خافت جداً -->
+    <item android:gravity="center_horizontal|bottom" android:width="300dp" android:height="260dp">
+        <shape android:shape="oval">
+            <gradient android:type="radial" android:gradientRadius="150dp"
+                android:startColor="#147C5CFF" android:endColor="#007C5CFF" />
+        </shape>
+    </item>
     <item>
         <bitmap android:src="@drawable/bg_stars" android:tileMode="repeat" android:dither="true" />
     </item>

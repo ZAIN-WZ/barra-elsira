@@ -64,7 +64,7 @@ public class SetupActivity extends BaseActivity {
         s.addView(catCard);
         s.addView(space(18));
 
-        s.addView(sectionHeader("اللاعبون", "بلا حد أقصى"));
+        s.addView(sectionHeader("اللاعبون", null));
         s.addView(space(8));
         LinearLayout addRow = row();
         EditText name = new EditText(this);
@@ -107,22 +107,22 @@ public class SetupActivity extends BaseActivity {
         s.addView(playersBox);
         s.addView(space(20));
 
-        s.addView(sectionHeader("وضع اللعب", "اختر أسلوبك"));
+        s.addView(sectionHeader("وضع اللعب", null));
         s.addView(space(8));
         modeBox = column();
         s.addView(modeBox);
         s.addView(space(20));
 
-        s.addView(sectionHeader("الأحكام", "بعد كل جولة"));
+        s.addView(sectionHeader("الأحكام", null));
         s.addView(space(8));
         hokmBox = column();
         s.addView(hokmBox);
         s.addView(space(18));
 
         LinearLayout options = card();
-        options.addView(toggleRow("معاقبة الإجابة المضللة", "خصم ٥٠ نقطة يدوياً من أي لاعب بعد الجولة", penalty, v -> { penalty = v; Prefs.setPenalty(this, v); }));
+        options.addView(toggleRow("معاقبة الإجابة المضللة", penalty, v -> { penalty = v; Prefs.setPenalty(this, v); }));
         options.addView(divider());
-        options.addView(toggleRow("تفعيل القدرات والجوائز", "فرصة للحصول على أداة عند التخمين الصحيح (وقد يربح أكثر من لاعب)", collectables, v -> { collectables = v; Prefs.setCollectables(this, v); }));
+        options.addView(toggleRow("تفعيل القدرات والجوائز", collectables, v -> { collectables = v; Prefs.setCollectables(this, v); }));
         s.addView(options);
         s.addView(space(20));
 
@@ -131,7 +131,7 @@ public class SetupActivity extends BaseActivity {
         startBtn.setOnClickListener(v -> startGame());
         s.addView(startBtn, matchWrap());
         s.addView(space(8));
-        TextView hint = label("٣ لاعبين على الأقل • الجهاز ينتقل بينكم", 11, COL_MUTED);
+        TextView hint = label("٣ لاعبين على الأقل", 11, COL_MUTED);
         hint.setGravity(Gravity.CENTER);
         s.addView(hint, matchWrap());
 
@@ -157,13 +157,13 @@ public class SetupActivity extends BaseActivity {
     private void renderPlayers() {
         playersBox.removeAllViews();
         List<Player> ps = db.players();
-        countLabel.setText(ps.size() + " لاعباً مضافاً");
+        countLabel.setText(ps.size() + " لاعبين");
         if (ps.isEmpty()) {
             LinearLayout empty = card();
             empty.setGravity(Gravity.CENTER);
             empty.addView(tv("👥", 28, COL_MUTED, false));
             empty.addView(space(6));
-            TextView t = label("أضف أول لاعب من الحقل بالأعلى", 13, COL_MUTED);
+            TextView t = label("أضف لاعباً", 13, COL_MUTED);
             t.setGravity(Gravity.CENTER);
             empty.addView(t);
             playersBox.addView(empty);
@@ -230,8 +230,6 @@ public class SetupActivity extends BaseActivity {
             r.addView(hspace(12));
             LinearLayout text = column();
             text.addView(tv(nameMode(m), 16, COL_TEXT, true));
-            text.addView(space(2));
-            text.addView(label(descMode(m), 12, selected ? 0xFFD8D3F7 : COL_MUTED));
             r.addView(text, weight());
             TextView check = tv(selected ? "✓" : "", 15, Color.WHITE, true);
             check.setGravity(Gravity.CENTER);
@@ -259,7 +257,6 @@ public class SetupActivity extends BaseActivity {
         hokmBox.removeAllViews();
         String[] keys = {"wheel", "manual", "off"};
         String[] labels = {"🎲 حكم عشوائي", "📝 من اللاعبين", "🚫 بدون أحكام"};
-        String[] descs = {"تتبدّل الأحكام عشوائياً ثم تثبت على حكم، ويمكن إعادة الاختيار", "اختر حكماً من القائمة أو اكتبه بنفسك", "جولات بلا أحكام"};
         for (int i = 0; i < keys.length; i++) {
             String k = keys[i];
             boolean sel = k.equals(hokmMode);
@@ -271,8 +268,6 @@ public class SetupActivity extends BaseActivity {
             card.setLayoutParams(lp);
             TextView t = tv(labels[i], 15, COL_TEXT, true);
             card.addView(t);
-            card.addView(space(2));
-            card.addView(label(descs[i], 12, sel ? 0xFFD8D3F7 : COL_MUTED));
             card.setOnClickListener(v -> {
                 Ui.haptic(v);
                 hokmMode = k;
@@ -285,13 +280,11 @@ public class SetupActivity extends BaseActivity {
 
     private interface ToggleCb { void on(boolean v); }
 
-    private View toggleRow(String title, String desc, boolean initial, ToggleCb cb) {
+    private View toggleRow(String title, boolean initial, ToggleCb cb) {
         LinearLayout r = row();
         r.setPadding(0, dp(4), 0, dp(4));
         LinearLayout t = column();
         t.addView(tv(title, 14, COL_TEXT, true));
-        t.addView(space(2));
-        t.addView(label(desc, 11, COL_MUTED));
         r.addView(t, weight());
         r.addView(hspace(10));
         final boolean[] val = {initial};
@@ -321,11 +314,6 @@ public class SetupActivity extends BaseActivity {
     private String nameMode(String m) {
         if ("memberMode".equals(m)) return "وضع الأعضاء";
         return "وضع النقاط";
-    }
-
-    private String descMode(String m) {
-        if ("memberMode".equals(m)) return "٣ قلوب لكل لاعب، آخر من يبقى يفوز";
-        return "بلا نهاية… اجمع النقاط وتصدّر";
     }
 
     private void startGame() {
