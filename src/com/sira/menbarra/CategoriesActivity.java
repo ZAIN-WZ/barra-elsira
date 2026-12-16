@@ -46,6 +46,7 @@ public class CategoriesActivity extends BaseActivity {
             i.putExtra("category", "");
             startActivity(i);
         });
+        pressFx(random);
         s.addView(random);
         s.addView(space(18));
 
@@ -101,6 +102,7 @@ public class CategoriesActivity extends BaseActivity {
             i.putExtra("category", c.name);
             startActivity(i);
         });
+        pressFx(l);
         Ui.fadeIn(l);
         return l;
     }

@@ -120,6 +120,7 @@ public class MainActivity extends BaseActivity {
         c.addView(space(3));
         c.addView(label(desc, 11, COL_MUTED));
         c.setOnClickListener(v -> { Ui.haptic(v); click.onClick(v); });
+        pressFx(c);
         Ui.fadeIn(c);
         return c;
     }

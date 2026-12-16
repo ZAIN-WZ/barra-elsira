@@ -204,7 +204,7 @@ public abstract class BaseActivity extends Activity {
         return b;
     }
 
-    private void pressFx(View v) {
+    protected void pressFx(View v) {
         v.setOnTouchListener((view, e) -> {
             int a = e.getActionMasked();
             if (a == MotionEvent.ACTION_DOWN) {

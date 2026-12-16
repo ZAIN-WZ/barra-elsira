@@ -1717,7 +1717,7 @@ public class GameActivity extends BaseActivity {
 
     private void showLeaderboard(boolean finalScreen) {
         saveRoundIfNeeded();
-        if (finalScreen) { SoundFx.win(this); celebrate(); }
+        if (finalScreen) { SoundFx.win(this); }
         LinearLayout s = screen(true);
 
         List<Player> sorted = new ArrayList<>(players);
@@ -1795,6 +1795,8 @@ public class GameActivity extends BaseActivity {
         TextView hist = ghostButton("🗂️ عرض السجل");
         hist.setOnClickListener(v -> go(HistoryActivity.class));
         s.addView(hist, matchWrap());
+
+        if (finalScreen) s.post(this::celebrate);
     }
 
     private String modeName() {

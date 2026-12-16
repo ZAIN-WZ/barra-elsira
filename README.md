@@ -3,9 +3,9 @@
 # 🎭 برا السيرة
 
 **🌐 صفحة التحميل:** [**افتح الصفحة**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/app.xhtml)
-**📥 تحميل APK مباشرة:** [**اضغط هنا**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.5/dist/barra-elsira.apk)
+**📥 تحميل APK مباشرة:** [**اضغط هنا**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.6/dist/barra-elsira.apk)
 
-> 🆕 **1.0.5:** خلفية ليلية مخصصة بتوهجات ونجوم خافتة، لمعة على البطاقة الرئيسية، ولمسات محسّنة على عجلة الأحكام.
+> 🆕 **1.0.6:** خلفية ليلية مخصصة (توهجات ونجوم خافتة)، لمعة للبطاقة الرئيسية، تحسين عجلة الأحكام، استجابة ضغط للبطاقات، وإصلاح ظهور قصاصات الاحتفال في النتائج النهائية.
 
 **سيرة واحدة… وواحد منكم براها.**
 
@@ -159,9 +159,9 @@
 | الرابط | ملاحظات |
 |---|---|
 | [GitHub Releases](https://github.com/ZAIN-WZ/barra-elsira/releases/latest/download/barra-elsira.apk) | الرابط الرسمي |
-| [jsDelivr](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.5/dist/barra-elsira.apk) | CDN عالمي — يعمل عادةً في سوريا بدون VPN |
-| [Fastly jsDelivr](https://fastly.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.5/dist/barra-elsira.apk) | مرآة بديلة |
-| [Gcore jsDelivr](https://gcore.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.5/dist/barra-elsira.apk) | مرآة بديلة |
+| [jsDelivr](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.6/dist/barra-elsira.apk) | CDN عالمي — يعمل عادةً في سوريا بدون VPN |
+| [Fastly jsDelivr](https://fastly.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.6/dist/barra-elsira.apk) | مرآة بديلة |
+| [Gcore jsDelivr](https://gcore.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.6/dist/barra-elsira.apk) | مرآة بديلة |
 
 > **لماذا عدة روابط؟** بعض مزوّدي الاستضافة قد يكونون محجوبين أو بطيئين في بعض
 > البلدان. الروابط أعلاه تُخدّم نفس الملف من شبكات CDN مختلفة، فإذا لم يعمل رابط
@@ -178,7 +178,7 @@
 
 ### التحقق من الملف
 ```
-SHA-256: 0178e524b8ee31857967dd979b6e544eff3f8ee7bcda5e9d8e75e2cd3e178dbc
+SHA-256: de0a024e4609b910bd330eace1288dafaec887fe3f21c38799a2d7b28f4a28b8
 ```
 
 ## 🔐 الخصوصية
