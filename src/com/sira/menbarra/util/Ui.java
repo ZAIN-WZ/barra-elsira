@@ -35,8 +35,8 @@ public class Ui {
 
     public static void pop(View v) {
         if (v == null) return;
-        v.setScaleX(0.92f); v.setScaleY(0.92f);
-        v.animate().scaleX(1f).scaleY(1f).setDuration(260).start();
+        v.setScaleX(0.92f); v.setScaleY(0.92f); v.setAlpha(0f);
+        v.animate().scaleX(1f).scaleY(1f).alpha(1f).setDuration(260).start();
     }
 
     public static void haptic(View v) {

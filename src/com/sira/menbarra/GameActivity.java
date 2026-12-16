@@ -1717,7 +1717,7 @@ public class GameActivity extends BaseActivity {
 
     private void showLeaderboard(boolean finalScreen) {
         saveRoundIfNeeded();
-        if (finalScreen) SoundFx.win(this);
+        if (finalScreen) { SoundFx.win(this); celebrate(); }
         LinearLayout s = screen(true);
 
         List<Player> sorted = new ArrayList<>(players);

@@ -10,7 +10,9 @@ import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
+import android.view.animation.DecelerateInterpolator;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -77,6 +79,10 @@ public abstract class BaseActivity extends Activity {
         FrameLayout root = baseRoot();
         LinearLayout content = column();
         content.setPadding(dp(20), dp(18) + statusBar(), dp(20), dp(20) + navBar());
+        content.setAlpha(0f);
+        content.setTranslationY(dp(6));
+        content.post(() -> content.animate().alpha(1f).translationY(0f)
+                .setDuration(200).setInterpolator(new DecelerateInterpolator()).start());
         if (scrollable) {
             ScrollView sc = new ScrollView(this);
             sc.setFillViewport(true);
@@ -178,6 +184,7 @@ public abstract class BaseActivity extends Activity {
         b.setMinHeight(dp(54));
         b.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         b.setOnClickListener(v -> Ui.haptic(v));
+        pressFx(b);
         return b;
     }
 
@@ -193,7 +200,32 @@ public abstract class BaseActivity extends Activity {
         b.setFocusable(true);
         b.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         b.setOnClickListener(v -> Ui.haptic(v));
+        pressFx(b);
         return b;
+    }
+
+    private void pressFx(View v) {
+        v.setOnTouchListener((view, e) -> {
+            int a = e.getActionMasked();
+            if (a == MotionEvent.ACTION_DOWN) {
+                view.animate().scaleX(0.97f).scaleY(0.97f).setDuration(90).start();
+            } else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) {
+                view.animate().scaleX(1f).scaleY(1f).setDuration(140).start();
+            }
+            return false;
+        });
+    }
+
+    @Override
+    public void startActivity(Intent intent) {
+        super.startActivity(intent);
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+    }
+
+    @Override
+    public void finish() {
+        super.finish();
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
     }
 
     protected TextView chip(String text, boolean selected) {
@@ -272,6 +304,16 @@ public abstract class BaseActivity extends Activity {
         g.setCornerRadius(dp(radiusDp));
         g.setStroke(dp(1), 0x33FFFFFF);
         v.setBackground(g);
+    }
+
+    /** تأثير احتفالي خفيف فوق الشاشة الحالية. */
+    protected void celebrate() {
+        ViewGroup root = findViewById(android.R.id.content);
+        if (root == null) return;
+        ConfettiView cv = new ConfettiView(this);
+        cv.setElevation(dp(30));
+        root.addView(cv, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        cv.play();
     }
 
     protected void go(Class<?> cls) {

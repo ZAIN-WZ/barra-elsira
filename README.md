@@ -3,9 +3,9 @@
 # 🎭 برا السيرة
 
 **🌐 صفحة التحميل:** [**افتح الصفحة**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@main/docs/app.xhtml)
-**📥 تحميل APK مباشرة:** [**اضغط هنا**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.3/dist/barra-elsira.apk)
+**📥 تحميل APK مباشرة:** [**اضغط هنا**](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.4/dist/barra-elsira.apk)
 
-> 🆕 **1.0.3:** أيقونة تطبيق جديدة، وشاشة بداية محدّثة بالشعار، وتحسين حركة الدخول.
+> 🆕 **1.0.4:** انتقالات ناعمة بين الشاشات، حركة ضغط للأزرار، ظهور متدرّج للمحتوى، وقصاصات احتفال عند نهاية اللعبة.
 
 **سيرة واحدة… وواحد منكم براها.**
 
@@ -159,9 +159,9 @@
 | الرابط | ملاحظات |
 |---|---|
 | [GitHub Releases](https://github.com/ZAIN-WZ/barra-elsira/releases/latest/download/barra-elsira.apk) | الرابط الرسمي |
-| [jsDelivr](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.3/dist/barra-elsira.apk) | CDN عالمي — يعمل عادةً في سوريا بدون VPN |
-| [Fastly jsDelivr](https://fastly.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.3/dist/barra-elsira.apk) | مرآة بديلة |
-| [Gcore jsDelivr](https://gcore.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.3/dist/barra-elsira.apk) | مرآة بديلة |
+| [jsDelivr](https://cdn.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.4/dist/barra-elsira.apk) | CDN عالمي — يعمل عادةً في سوريا بدون VPN |
+| [Fastly jsDelivr](https://fastly.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.4/dist/barra-elsira.apk) | مرآة بديلة |
+| [Gcore jsDelivr](https://gcore.jsdelivr.net/gh/ZAIN-WZ/barra-elsira@v1.0.4/dist/barra-elsira.apk) | مرآة بديلة |
 
 > **لماذا عدة روابط؟** بعض مزوّدي الاستضافة قد يكونون محجوبين أو بطيئين في بعض
 > البلدان. الروابط أعلاه تُخدّم نفس الملف من شبكات CDN مختلفة، فإذا لم يعمل رابط
@@ -172,13 +172,13 @@
 2. افتحه، وإذا ظهر تحذير فاسمح بـ **«تثبيت التطبيقات من مصادر غير معروفة»** لهذا الملف.
 3. ثبّت وافتح اللعبة.
 
-- **الحجم:** ~540 كيلوبايت فقط.
+- **الحجم:** ~550 كيلوبايت فقط.
 - **يتطلب:** Android 8.0 (API 26) أو أحدث.
 - **الصلاحيات:** لا شيء تقريباً — لا إنترنت، لا موقع، لا جهات اتصال، لا كاميرا.
 
 ### التحقق من الملف
 ```
-SHA-256: c81e9960ab2457f6fd74bb98b55c583487f6e2a9fb0ba69046b85d32771dea7b
+SHA-256: 2e502f9f63f48bec2d8715f5f395f17b15c48ce25d74e4269a13495c4abf4168
 ```
 
 ## 🔐 الخصوصية
