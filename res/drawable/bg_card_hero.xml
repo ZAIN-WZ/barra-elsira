@@ -1,6 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <gradient android:angle="135" android:startColor="#2A1F5A" android:centerColor="#1B2450" android:endColor="#10203A" android:type="linear" />
-    <corners android:radius="28dp" />
-    <stroke android:width="1dp" android:color="#4B3E8A" />
-</shape>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- الخلفية الأساسية -->
+    <item>
+        <shape>
+            <gradient android:angle="135" android:startColor="#2A1F5A" android:centerColor="#1B2450" android:endColor="#10203A" android:type="linear" />
+            <corners android:radius="28dp" />
+        </shape>
+    </item>
+
+    <!-- لمعة خفيفة أعلى البطاقة -->
+    <item>
+        <shape>
+            <gradient android:angle="270" android:startColor="#14FFFFFF" android:centerColor="#06FFFFFF" android:endColor="#00FFFFFF" android:type="linear" />
+            <corners android:radius="28dp" />
+        </shape>
+    </item>
+
+    <!-- الإطار -->
+    <item>
+        <shape>
+            <solid android:color="#00000000" />
+            <corners android:radius="28dp" />
+            <stroke android:width="1dp" android:color="#4B3E8A" />
+        </shape>
+    </item>
+</layer-list>

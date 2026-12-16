@@ -10,4 +10,9 @@
             <gradient android:type="radial" android:gradientRadius="220dp" android:startColor="#337C5CFF" android:endColor="#007C5CFF" />
         </shape>
     </item>
+    <item android:gravity="bottom" android:width="380dp" android:height="320dp">
+        <shape android:shape="oval">
+            <gradient android:type="radial" android:gradientRadius="190dp" android:startColor="#1422D3EE" android:endColor="#0022D3EE" />
+        </shape>
+    </item>
 </layer-list>

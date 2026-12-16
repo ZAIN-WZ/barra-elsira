@@ -1,4 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <gradient android:angle="270" android:startColor="#080B14" android:centerColor="#0E1428" android:endColor="#141A33" android:type="linear" />
-</shape>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <gradient android:angle="270" android:startColor="#080B14" android:centerColor="#0E1428" android:endColor="#141A33" android:type="linear" />
+        </shape>
+    </item>
+
+    <!-- توهّج بنفسجي خافت أعلى اليمين -->
+    <item android:gravity="top|right" android:width="340dp" android:height="340dp">
+        <shape android:shape="oval">
+            <gradient android:type="radial" android:gradientRadius="170dp"
+                android:startColor="#267C5CFF" android:centerColor="#0F7C5CFF" android:endColor="#007C5CFF" />
+        </shape>
+    </item>
+
+    <!-- توهّج سماوي خافت أسفل اليسار -->
+    <item android:gravity="bottom|left" android:width="320dp" android:height="320dp">
+        <shape android:shape="oval">
+            <gradient android:type="radial" android:gradientRadius="160dp"
+                android:startColor="#1722D3EE" android:centerColor="#0822D3EE" android:endColor="#0022D3EE" />
+        </shape>
+    </item>
+
+    <!-- غبار نجوم خافت جداً -->
+    <item>
+        <bitmap android:src="@drawable/bg_stars" android:tileMode="repeat" android:dither="true" />
+    </item>
+</layer-list>
